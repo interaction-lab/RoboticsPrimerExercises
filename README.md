@@ -28,28 +28,6 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000> in Chrome, Edge, Firefox or Safari. (Any static web server works.)
 
-## Testing the exercises
-
-```bash
-node tests/run-all.mjs          # all exercises
-node tests/run-all.mjs 07-      # only the sensor chapter
-```
-
-For every exercise in `exercises/catalog.md`, the test:
-
-1. reads the exercise file and checks its map and goals,
-2. runs the starter code to make sure it doesn't crash,
-3. runs the reference solution from `solutions/` on three random seeds and checks that every goal passes.
-
-You need [Node.js](https://nodejs.org) 20 or newer (only for this check, not for the website). The same test also runs automatically on GitHub after every change (`.github/workflows/test.yml`).
-
-## Publishing on GitHub Pages
-
-1. Put the contents of this folder at the top of a GitHub repository.
-   Include the two hidden items, `.nojekyll` and `.github`. **Without `.nojekyll` the exercises won't load**, because GitHub turns the `.md` files into web pages. (`git push` includes them; when dragging files onto github.com, first press ⌘+Shift+. in Finder to see them.)
-2. On GitHub go to **Settings → Pages**, choose **Deploy from a branch**, branch `main`, folder `/ (root)`, and press **Save**.
-3. After a minute the site is live at [https://interaction-lab.github.io/RoboticsPrimerExercises/](https://interaction-lab.github.io/RoboticsPrimerExercises/).
-
 ## Changing or adding exercises
 
 Each exercise is **one text file** in `exercises/`. The file holds the instructions, the map (drawn with letters), the goals, and the starter code. See **[CONTRIBUTING.md](CONTRIBUTING.md)** for a step-by-step guide to editing on github.com.
