@@ -1,6 +1,6 @@
 ---
 title: Infrared sensor: calibration and obstacle avoidance
-description: turn raw readings into distances, then avoid obstacles
+description: turn raw readings into distances to avoid obstacles
 book: Chapters 8 and 9
 time-limit: 120
 sensors: irraw, bumper

@@ -1,6 +1,6 @@
 ---
 title: Formations
-description: move as a group in a shape
+description: move robots as a structured group
 book: Chapter 20 (Group Robotics)
 time-limit: 120
 sensors: neighbors, ir, bumper

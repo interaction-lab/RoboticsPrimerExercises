@@ -1,6 +1,6 @@
 ---
 title: Wall following, revisited
-description: built from behaviors
+description: combine simple behaviors to follow walls
 book: Chapters 16–17 (Behavior-Based Control, Behavior Coordination)
 time-limit: 120
 sensors: bumper, ir

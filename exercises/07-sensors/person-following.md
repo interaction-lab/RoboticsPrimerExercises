@@ -1,6 +1,6 @@
 ---
 title: Camera and sonar: person following
-description: follow a moving goal at a safe distance
+description: follow a moving person at a safe distance
 book: Chapters 8 and 9
 time-limit: 120
 sensors: camera, sonar, bumper

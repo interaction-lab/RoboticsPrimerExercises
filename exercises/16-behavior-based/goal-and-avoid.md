@@ -1,6 +1,6 @@
 ---
 title: Go to a goal while avoiding obstacles
-description: behaviors and arbitration
+description: select behaviors based on their priority
 book: Chapters 16–17 (Behavior-Based Control, Behavior Coordination)
 time-limit: 120
 sensors: bumper, ir, goal

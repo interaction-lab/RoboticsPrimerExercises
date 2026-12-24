@@ -1,6 +1,6 @@
 ---
 title: Sonar sensor: calibration and obstacle avoidance
-description: convert raw readings, then curve smoothly around obstacles
+description: convert raw readings into meaningful values
 book: Chapters 8 and 9
 time-limit: 120
 cell: 0.2

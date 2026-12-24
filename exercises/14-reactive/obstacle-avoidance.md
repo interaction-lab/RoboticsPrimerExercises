@@ -1,6 +1,6 @@
 ---
 title: Safety and obstacle avoidance
-description: wander without crashing
+description: wander around without crashing into obstacles
 book: Chapter 14 (Reactive Control) and Chapter 11 (Avoiding Collisions)
 time-limit: 90
 sensors: bumper, ir

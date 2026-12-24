@@ -1,6 +1,6 @@
 ---
 title: Homing
-description: steer toward a light beacon
+description: steer the robot toward a light beacon
 book: Chapters 5, 6 and 8
 time-limit: 90
 sensors: light, bumper

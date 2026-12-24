@@ -1,6 +1,6 @@
 ---
 title: Laser range finder: follow another robot
-description: find the leader by its reflective tape and keep your distance
+description: follow the leader robot by tracking its reflective tape
 book: Chapters 8, 9 and 20
 time-limit: 120
 sensors: laser, bumper

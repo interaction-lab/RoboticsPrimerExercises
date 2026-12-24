@@ -1,6 +1,6 @@
 ---
 title: Teleoperation
-description: drive by hand, with and without a map
+description: drive the robot by hand
 book: Chapters 5 and 6 (teleoperation is introduced in Chapter 2)
 time-limit: 180
 check: reach-goal 0.35

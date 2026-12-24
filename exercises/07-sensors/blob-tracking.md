@@ -1,6 +1,6 @@
 ---
 title: Camera: color blob tracking
-description: turn to keep a colored target in the center of the picture
+description: use a camera to track a colored object
 book: Chapters 8 and 9
 time-limit: 90
 sensors: camera, bumper

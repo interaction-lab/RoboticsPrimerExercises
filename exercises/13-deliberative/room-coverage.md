@@ -1,6 +1,6 @@
 ---
 title: Room coverage
-description: clean the whole floor, like a robot vacuum
+description: use a robot vacuum to clean the whole floor
 book: Chapters 15 and 19 (hybrid control, navigation — coverage)
 time-limit: 420
 sensors: bumper, ir, odometry

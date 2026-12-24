@@ -1,6 +1,6 @@
 ---
 title: Plan, then react
-description: follow a plan through a maze with surprise obstacles
+description: follow a plan through a maze while avoiding surprise obstacles
 book: Chapter 15 (hybrid control)
 time-limit: 240
 sensors: gps, goal, grid, ir, bumper

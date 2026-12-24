@@ -1,6 +1,6 @@
 ---
 title: Predator and prey
-description: chase and escape
+description: catch a robot that tried to escape
 book: Chapter 20 (Group Robotics)
 time-limit: 120
 sensors: camera, neighbors, ir, bumper

@@ -1,6 +1,6 @@
 ---
 title: PID control
-description: correct for a robot that pulls to one side
+description: follow a wall with a robot that has a slight pull to one side
 book: Chapter 10 (Feedback Control)
 time-limit: 80
 sensors: sonar, bumper

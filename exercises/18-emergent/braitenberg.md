@@ -1,6 +1,6 @@
 ---
 title: Braitenberg vehicles
-description: fear, aggression and love from two wires
+description: simple robots that show fear, aggression, and love
 book: Chapter 18 (Emergent Behavior); see also Valentino Braitenberg, "Vehicles" (1984)
 time-limit: 60
 sensors: light, bumper

@@ -1,6 +1,6 @@
 ---
 title: Flocking
-description: a swarm of robots
+description: get a herd of robots to move together
 book: Chapters 16–18 and 20 (Behavior Coordination, Emergent Behavior, Group Robotics)
 time-limit: 240
 sensors: bumper, ir, neighbors

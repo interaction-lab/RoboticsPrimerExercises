@@ -1,6 +1,6 @@
 ---
 title: k-means clustering
-description: unsupervised learning
+description: use unsupervised learning to cluster points
 book: Chapter 21 (learning — unsupervised learning)
 world: kmeans
 time-limit: 30

@@ -1,6 +1,6 @@
 ---
 title: Path planning on a grid map
-description: plan with breadth-first search, then follow the plan
+description: plan a path using a breadth-first search
 book: Chapters 13 and 19 (deliberative control, navigation)
 time-limit: 180
 sensors: gps, goal, grid

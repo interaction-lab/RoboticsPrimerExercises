@@ -1,6 +1,6 @@
 ---
 title: Herding
-description: push one group with another
+description: push a group of robots with another robot
 book: Chapters 18 and 20 (Emergent Behavior, Group Robotics)
 time-limit: 240
 sensors: neighbors, gps, goal, ir, bumper

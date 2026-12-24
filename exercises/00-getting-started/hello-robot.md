@@ -1,6 +1,6 @@
 ---
 title: Hello, Robot!
-description: drive to a target and stop
+description: your first robot program
 time-limit: 30
 check: stop-at-goal 0.35
 check: no-collisions

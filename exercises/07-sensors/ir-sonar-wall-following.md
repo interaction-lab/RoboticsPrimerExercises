@@ -1,6 +1,6 @@
 ---
 title: Infrared and sonar: multisensor wall following
-description: combine two kinds of range sensors to stay close to a wall
+description: combine two kinds of range sensors to follow a wall
 book: Chapters 8, 9 and 14
 time-limit: 150
 sensors: ir, sonar, bumper

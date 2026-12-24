@@ -1,6 +1,6 @@
 ---
 title: Proportional-derivative (PD) control
-description: hold a steady distance without weaving
+description: maintain a steady distance to a wall
 book: Chapter 10 (Feedback Control)
 time-limit: 60
 sensors: sonar, bumper

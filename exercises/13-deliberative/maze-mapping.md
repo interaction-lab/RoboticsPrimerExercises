@@ -1,6 +1,6 @@
 ---
 title: Building a map
-description: make an occupancy grid with a laser
+description: make an occupancy grid using a laser
 book: Chapter 19 (navigation and mapping)
 time-limit: 300
 sensors: laser, gps, bumper

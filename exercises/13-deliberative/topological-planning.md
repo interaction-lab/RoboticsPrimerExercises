@@ -1,6 +1,6 @@
 ---
 title: Topological path planning
-description: plan on a graph of places
+description: plan a path using a graph of important locations
 book: Chapters 13 and 19 (deliberative control, navigation)
 time-limit: 150
 sensors: gps, goal, grid

@@ -1,6 +1,6 @@
 ---
 title: Dispersion
-description: spread out
+description: spread robots apart
 book: Chapter 20 (Group Robotics)
 time-limit: 120
 sensors: camera, neighbors, bumper, ir
