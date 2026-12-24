@@ -2,20 +2,20 @@
 
 Coding exercises for **_The Robotics Primer_** by Maja J. Matarić (MIT Press), running entirely in a web browser. You can acccess the interactive webpage at [https://interaction-lab.github.io/RoboticsPrimerExercises/](https://interaction-lab.github.io/RoboticsPrimerExercises/)
 
-Readers open a web page, read the instructions, edit a short Python program, press **▶ Run**, and watch a simulated robot. The programs are written in **Python**, which runs right in the page. There is nothing to install, no robot to buy, and no account to create. A list of goals beside the simulator turns green when the exercise is solved.
+Readers open a web page, read the instructions, edit a short Python program, press **Run**, and watch a simulated robot. The programs are written in **Python**, which is interpreted right in the page. A list of goals beside the simulator turns green when the exercise is solved.
 
 The exercises are adapted from:
 
 - the original **Robotics Primer Workbook** wiki (USC Interaction Lab, ~2007), written for the iRobot Create. It is [archived on the Wayback Machine](https://web.archive.org/web/20151024153131/http://roboticsprimer.sourceforge.net/wiki/index.php/Main_Page), and its code is on [SourceForge](https://sourceforge.net/projects/roboticsprimer/);
 - **Tom Groechel's Unity workbook** ([github.com/tgroechel/RoboticsPrimerWorkbook](https://github.com/tgroechel/RoboticsPrimerWorkbook)): the PID pendulum, grid path planning, and k-means exercises.
 
-The hardware exercises (IR and sonar calibration, CMUcam blob tracking, the SICK laser, Stage swarms) now run on a simulated robot with the same sensors, including their quirks: a non-linear IR sensor, sonar that misses slanted walls, and odometry that drifts.
+The hardware exercises (IR and sonar calibration, CMUcam blob tracking, the SICK laser, Stage swarms) now run on a simulated robot with the same sensors, including their quirks: a non-linear IR sensor, sonar that misses slanted walls, and odometry that drifts over time. While simulated robots are easy to share over the internet, physically building the robot and implementing code can teach you so much more. You should use these simulated exercises as a start, then go forth and implement these ideas on physical hardware. 
 
 ---
 
 ## For readers of the book
 
-Open the website (the link will be on the book's web page) and start with **Hello, Robot!**. Your code is saved in your browser automatically. **Download** saves a copy to your computer.
+Open the website and start with **Hello, Robot!**. Your code will be saved in your browser automatically. You can also use the **Download** button to save a copy to your computer.
 
 ## Running it on your own computer
 
@@ -28,7 +28,7 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000> in Chrome, Edge, Firefox or Safari. (Any static web server works.)
 
-## Checking that every exercise works
+## Testing the exercises
 
 ```bash
 node tests/run-all.mjs          # all exercises
@@ -41,18 +41,16 @@ For every exercise in `exercises/catalog.md`, the test:
 2. runs the starter code to make sure it doesn't crash,
 3. runs the reference solution from `solutions/` on three random seeds and checks that every goal passes.
 
-You need [Node.js](https://nodejs.org) 20 or newer (only for this check, not for the website). Nothing else needs to be installed. The same test also runs automatically on GitHub after every change (`.github/workflows/test.yml`).
+You need [Node.js](https://nodejs.org) 20 or newer (only for this check, not for the website). The same test also runs automatically on GitHub after every change (`.github/workflows/test.yml`).
 
 ## Publishing on GitHub Pages
 
 1. Put the contents of this folder at the top of a GitHub repository.
    Include the two hidden items, `.nojekyll` and `.github`. **Without `.nojekyll` the exercises won't load**, because GitHub turns the `.md` files into web pages. (`git push` includes them; when dragging files onto github.com, first press ⌘+Shift+. in Finder to see them.)
 2. On GitHub go to **Settings → Pages**, choose **Deploy from a branch**, branch `main`, folder `/ (root)`, and press **Save**.
-3. After a minute the site is live at `https://<user-or-org>.github.io/<repository>/`. That is the single link to print in the book.
+3. After a minute the site is live at [https://interaction-lab.github.io/RoboticsPrimerExercises/](https://interaction-lab.github.io/RoboticsPrimerExercises/).
 
-Every later change, including edits made on github.com, goes live on its own.
-
-## Changing or adding exercises (no programming needed)
+## Changing or adding exercises
 
 Each exercise is **one text file** in `exercises/`. The file holds the instructions, the map (drawn with letters), the goals, and the starter code. See **[CONTRIBUTING.md](CONTRIBUTING.md)** for a step-by-step guide to editing on github.com.
 
