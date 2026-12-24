@@ -1,12 +1,12 @@
-# Editing the workbook
+# For developers editing the workbook
 
-You do **not** need to know how to program to fix a typo, reword instructions, change a map, or adjust a goal. Everything about an exercise lives in one text file.
+You do **not** need to know how to program to fix a typo, reword instructions, change a map, or adjust a goal. Each exercise is defined by an .md file, which you can edit through a text editor and push to this repository. You can also edit directly on github, but it is often easier to test your changes locally before pushing.
 
-## Editing on github.com (no software needed)
+## Editing on github.com
 
 1. Open the repository on github.com and go to the `exercises` folder, then the chapter folder.
 2. Click the exercise file (for example `05-locomotion/line-following.md`).
-3. Click the **pencil icon** (✏️ "Edit this file") at the top right.
+3. Click the **pencil icon** ("Edit this file") at the top right.
 4. Make your change. Use the **Preview** tab to see how the instructions will look.
 5. Click **Commit changes…**, write a short note about what you changed, and commit.
 6. GitHub automatically re-checks every exercise (a yellow dot, then a green ✔ or a red ✘ next to your change on the repository's front page). A red ✘ means an exercise no longer works. Click it to see which one and why.
@@ -18,7 +18,7 @@ You do **not** need to know how to program to fix a typo, reword instructions, c
 
 Everything else is in `exercises/catalog.md`:
 
-- `# ...` is the big title, and the line starting with `>` is the text under it.
+- `# ...` is a big title, and the line starting with `>` is the text under it.
 - The next paragraph is the introduction box.
 - `## ...` starts a chapter. Its name is also shown at the top of its exercises' pages. A line of plain text below it becomes the chapter's description.
 - `- [Title](folder/file.md)` is one exercise box. The website shows the `title:` from the exercise's file, so the title here is only a label for you. List each exercise only once.
