@@ -1,0 +1,7 @@
+.DS_Store
+node_modules/
+# private notes, not part of the website
+info.md
+
+# saved copies of the original workbook, for our own use
+reference/

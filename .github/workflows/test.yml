@@ -1,0 +1,17 @@
+name: Check exercises
+
+# Runs every time someone changes the repository (including edits made on
+# github.com) and reports whether every exercise still works.
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node tests/run-all.mjs

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exercise · The Robotics Primer Workbook</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%231c7ed6%22/%3E%3Cpath d=%22M50 20 L75 60 L25 60Z%22 fill=%22white%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="app/style.css?v=0b9c3c0f">
+</head>
+<body class="exercise-page">
+  <header class="topbar">
+    <a class="home" href="index.html">← All exercises</a>
+    <div class="crumbs"><span id="chapter"></span> <strong id="title">Loading…</strong></div>
+    <nav class="prevnext"><a id="prev" href="#">‹ Previous</a><a id="next" href="#">Next ›</a></nav>
+  </header>
+
+  <main class="layout">
+    <div class="work" id="work" data-view="instructions">
+    <div class="viewtabs" role="group" aria-label="Show">
+      <button class="viewtab" data-view="instructions">Instructions</button>
+      <button class="viewtab" data-view="code">Your code</button>
+      <button id="btn-cheat" aria-expanded="false" aria-controls="cheat">API cheat sheet</button>
+      <button class="viewtab split-btn" data-view="split" title="Show the instructions and your code next to each other">Side by side</button>
+    </div>
+    <section class="pane instructions" id="instructions" aria-label="Instructions"></section>
+
+    <section class="pane code" aria-label="Your code">
+      <div class="pane-head">
+        <h2>Your code</h2>
+        <div class="tools">
+          <button id="btn-download" title="Save a copy of your code to your computer">Download</button>
+          <button id="btn-restore" title="Throw away your changes and go back to the starter code">Restore starter code</button>
+        </div>
+      </div>
+      <div class="editor">
+        <pre class="gutter" id="gutter" aria-hidden="true"></pre>
+        <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Code editor"></textarea>
+      </div>
+      <div class="error" id="error" hidden></div>
+      <p class="hint"><span id="save-hint">Your code is saved in this browser automatically.</span> Press <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>Enter</kbd> to run. <span id="complete-hint">Type <code>robot.</code> to see what the robot can do.</span></p>
+    </section>
+    </div>
+
+    <section class="pane sim" aria-label="Simulator">
+      <div class="controls">
+        <button id="btn-run" class="primary">▶ Run</button>
+        <button id="btn-pause" disabled>⏸ Pause</button>
+        <button id="btn-step" title="Run one step (0.1 s)">Step</button>
+        <button id="btn-poke" hidden title="Give the pendulum a push">Poke!</button>
+        <label>Speed
+          <select id="speed">
+            <option value="0.5">½×</option>
+            <option value="1" selected>1×</option>
+            <option value="2">2×</option>
+            <option value="5">5×</option>
+            <option value="20">20×</option>
+            <option value="50">50×</option>
+          </select>
+        </label>
+        <span class="time" id="time"></span>
+      </div>
+      <div class="view">
+        <canvas id="canvas" tabindex="0" aria-label="Simulation view"></canvas>
+        <div class="banner" id="banner" role="status" title="Click to hide" hidden></div>
+      </div>
+      <div class="viewopts" id="viewopts">
+        <label><input type="checkbox" id="opt-rays" checked> Show sensor beams</label>
+        <label><input type="checkbox" id="opt-trail" checked> Show path</label>
+        <label><input type="checkbox" id="opt-eye"> Robot's-eye view</label>
+        <span class="keyhint" id="keyhint" hidden>Press Run, and use the arrow keys to drive the robot</span>
+        <span id="lighthint" hidden>💡 Click the map to add or remove a light</span>
+        <button id="btn-lights" hidden>Original lights</button>
+      </div>
+      <div class="sliders" id="sliders"></div>
+      <h3>Goals</h3>
+      <ul class="goals" id="goals"></ul>
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="sensors">Sensors</button>
+        <button class="tab" data-tab="console">Console <span id="log-count"></span></button>
+        <button class="tab" data-tab="plot">Plot</button>
+        <button class="tab" data-tab="stats">Stats</button>
+      </div>
+      <div class="tabpanel" id="tab-sensors"><pre id="sensors" class="readout"></pre></div>
+      <div class="tabpanel" id="tab-console" hidden><pre id="console" class="readout"></pre></div>
+      <div class="tabpanel" id="tab-plot" hidden><canvas id="plot"></canvas><p class="hint" id="plot-hint">Use <code>plot("name", value)</code> in your code to graph a value over time.</p></div>
+      <div class="tabpanel" id="tab-stats" hidden><table id="stats" class="stats"></table></div>
+    </section>
+  </main>
+
+  <aside class="cheat" id="cheat" aria-label="API cheat sheet" hidden>
+    <div class="pane-head"><h2>API cheat sheet</h2><button id="cheat-close">✕ Close</button></div>
+    <div class="instructions" id="cheat-body" tabindex="-1"></div>
+  </aside>
+  <script>
+    // If a file did not arrive, try once more; if that fails too, say so.
+    function loadFailed() {
+      if (performance.getEntriesByType('navigation')[0]?.type !== 'reload') location.reload();
+      else document.body.insertAdjacentHTML('afterbegin', '<p class="load-failed">This page did not load completely. Check your internet connection, then reload it.</p>');
+    }
+  </script>
+  <script type="module" src="app/exercise-page.js?v=0b9c3c0f" onerror="loadFailed()"></script>
+</body>
+</html>

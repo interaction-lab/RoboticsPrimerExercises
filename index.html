@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Robotics Primer Workbook</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%231c7ed6%22/%3E%3Cpath d=%22M50 20 L75 60 L25 60Z%22 fill=%22white%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="app/style.css?v=0b9c3c0f">
+</head>
+<body class="index-page">
+  <!-- All text on this page comes from exercises/catalog.md: edit it there. -->
+  <header class="hero">
+    <h1 id="title">The Robotics Primer Workbook</h1>
+    <p class="sub" id="sub"></p>
+  </header>
+  <main class="catalog" id="catalog"><p>Loading exercises…</p></main>
+  <footer class="foot" id="foot"></footer>
+  <script>
+    // If a file did not arrive, try once more; if that fails too, say so.
+    function loadFailed() {
+      if (performance.getEntriesByType('navigation')[0]?.type !== 'reload') location.reload();
+      else document.body.insertAdjacentHTML('afterbegin', '<p class="load-failed">This page did not load completely. Check your internet connection, then reload it.</p>');
+    }
+  </script>
+  <script type="module" src="app/index-page.js?v=0b9c3c0f" onerror="loadFailed()"></script>
+</body>
+</html>

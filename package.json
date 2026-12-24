@@ -1,0 +1,13 @@
+{
+  "name": "robotics-primer-workbook",
+  "private": true,
+  "type": "module",
+  "description": "Browser-based coding exercises for The Robotics Primer (Maja J Matarić, MIT Press).",
+  "scripts": {
+    "test": "node tests/run-all.mjs",
+    "start": "python3 -m http.server 8000"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
