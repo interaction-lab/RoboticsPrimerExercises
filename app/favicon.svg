@@ -1,12 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <!-- An iRobot Create seen from above, driving up -->
-  <circle cx="50" cy="50" r="47" fill="#f1f3f5" stroke="#868e96" stroke-width="4"/>
-  <!-- front bumper -->
-  <path d="M3 50 A47 47 0 0 1 97 50 L82 50 A32 32 0 0 0 18 50 Z" fill="#495057" stroke="#868e96" stroke-width="3"/>
-  <!-- IR sensor dome on the bumper -->
-  <circle cx="50" cy="11" r="7" fill="#dee2e6"/>
-  <!-- cargo bay, open at the back -->
-  <path d="M27 68 H73 V91 A47 47 0 0 1 27 91 Z" fill="#868e96"/>
-  <!-- power button with its green light -->
-  <circle cx="50" cy="46" r="12" fill="#2fb84d"/>
+  <!-- The robot as the simulator draws it (drawRobot in render.js), facing right -->
+  <circle cx="50" cy="50" r="46" fill="#495057" stroke="#343a40" stroke-width="2"/>
+  <!-- the two halves of the front bumper -->
+  <path d="M50 9.5 A40.5 40.5 0 0 1 90.45 47.98 M90.45 52.02 A40.5 40.5 0 0 1 50 90.5" fill="none" stroke="#fff" stroke-opacity="0.55" stroke-width="8.3"/>
+  <!-- heading -->
+  <path d="M84.5 50 L61.5 36.2 V63.8 Z" fill="#fff"/>
 </svg>
