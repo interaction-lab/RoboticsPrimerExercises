@@ -183,6 +183,21 @@ Useful address options:
 - `exercise.html?ex=05-locomotion/homing.md&autorun=1` starts the run immediately (handy for demos).
 - `&seed=7` makes the "random" parts (noise, start directions) the same every time.
 
+## Testing the exercises
+
+```bash
+node tests/run-all.mjs          # all exercises
+node tests/run-all.mjs 07-      # only the sensor chapter
+```
+
+For every exercise in `exercises/catalog.md`, the test:
+
+1. reads the exercise file and checks its map and goals,
+2. runs the starter code to make sure it doesn't crash,
+3. runs the reference solution from `solutions/` on three random seeds and checks that every goal passes.
+
+You need [Node.js](https://nodejs.org) 20 or newer (only for this check, not for the website). The same test also runs automatically on GitHub after every change (`.github/workflows/test.yml`).
+
 ## For programmers
 
 - **After changing anything in `app/`, run `node tests/stamp.mjs`.** It gives the scripts a new version number so that browsers don't keep using their old copies. The automatic check reminds you if you forget. (Editing exercises doesn't need this.)
