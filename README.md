@@ -9,7 +9,7 @@ The exercises are adapted from:
 - the original **Robotics Primer Workbook** wiki (USC Interaction Lab, ~2007), written for the iRobot Create. It is [archived on the Wayback Machine](https://web.archive.org/web/20151024153131/http://roboticsprimer.sourceforge.net/wiki/index.php/Main_Page), and its code is on [SourceForge](https://sourceforge.net/projects/roboticsprimer/);
 - **Tom Groechel's Unity workbook** ([github.com/tgroechel/RoboticsPrimerWorkbook](https://github.com/tgroechel/RoboticsPrimerWorkbook)): the PID pendulum, grid path planning, and k-means exercises.
 
-The hardware exercises (IR and sonar calibration, CMUcam blob tracking, the SICK laser, Stage swarms) now run on a simulated robot with the same sensors, including their quirks: a non-linear IR sensor, sonar that misses slanted walls, and odometry that drifts over time. While simulated robots are easy to share over the internet, physically building the robot and implementing code can teach you so much more. You should use these simulated exercises as a start, then go forth and implement these ideas on physical hardware. 
+The hardware exercises (IR and sonar calibration, CMUcam blob tracking, the SICK laser, Stage swarms) now run on a simulated robot with the same sensors, including their quirks: a non-linear IR sensor, sonar that misses slanted walls, and odometry that drifts over time. While simulated robots are easy to share over the internet, simulation is famously doomed to succeed. You should use these simulated exercises as a start, then go forth and implement these ideas on physical hardware. You will learn so much more.
 
 ---
 
