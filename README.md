@@ -1,6 +1,6 @@
 # The Robotics Primer Workbook
 
-Coding exercises for **_The Robotics Primer_** by Maja J. Matarić (MIT Press), running entirely in a web browser. You can acccess the interactive webpage at [https://interaction-lab.github.io/RoboticsPrimerExercises/](https://interaction-lab.github.io/RoboticsPrimerExercises/)
+Coding exercises for **_The Robotics Primer_** by Maja J. Matarić (MIT Press), running entirely in a web browser. You can access the interactive webpage at [https://interaction-lab.github.io/RoboticsPrimerExercises/](https://interaction-lab.github.io/RoboticsPrimerExercises/)
 
 Readers open a web page, read the instructions, edit a short Python program, press **Run**, and watch a simulated robot. The programs are written in **Python**, which is interpreted right in the page. A list of goals beside the simulator turns green when the exercise is solved.
 
