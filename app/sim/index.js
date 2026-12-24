@@ -1,11 +1,11 @@
 // Entry point: pick the right simulator for an exercise.
-import { RobotSim } from './robot-sim.js?v=0b9c3c0f';
-import { PendulumSim } from './pendulum-sim.js?v=0b9c3c0f';
-import { KMeansSim } from './kmeans-sim.js?v=0b9c3c0f';
-import { resetPrograms } from './python.js?v=0b9c3c0f';
+import { RobotSim } from './robot-sim.js?v=79d76439';
+import { PendulumSim } from './pendulum-sim.js?v=79d76439';
+import { KMeansSim } from './kmeans-sim.js?v=79d76439';
+import { resetPrograms } from './python.js?v=79d76439';
 
-export { parseExercise, parseCatalog } from './format.js?v=0b9c3c0f';
-export { StudentError, initPython, pythonNeedsReload } from './python.js?v=0b9c3c0f';
+export { parseExercise, parseCatalog } from './format.js?v=79d76439';
+export { StudentError, initPython, pythonNeedsReload } from './python.js?v=79d76439';
 
 /** Start a run of the student's Python code. Await initPython() once before this. */
 export function createSimulation(ex, code, opts) {

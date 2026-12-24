@@ -3,10 +3,10 @@
 //
 // Student code:  def step(pendulum): pendulum.set_torque(...)
 
-import { makeRng, clamp, wrapAngle, DEG, RAD } from './util.js?v=0b9c3c0f';
-import { compile, StudentError } from './python.js?v=0b9c3c0f';
-import { num } from './format.js?v=0b9c3c0f';
-import { makeChecks } from './checks.js?v=0b9c3c0f';
+import { makeRng, clamp, wrapAngle, DEG, RAD } from './util.js?v=79d76439';
+import { compile, StudentError } from './python.js?v=79d76439';
+import { num } from './format.js?v=79d76439';
+import { makeChecks } from './checks.js?v=79d76439';
 
 const DT = 0.002; // physics step
 const CONTROL_DT = 0.02; // student code runs 50 times per second

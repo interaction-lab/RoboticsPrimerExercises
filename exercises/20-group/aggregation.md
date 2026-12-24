@@ -1,6 +1,6 @@
 ---
 title: Aggregation
-description: gather into a group
+description: gather robots into a group
 book: Chapter 20 (Group Robotics)
 time-limit: 150
 sensors: camera, bumper, ir

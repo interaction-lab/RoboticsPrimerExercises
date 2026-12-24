@@ -1,6 +1,6 @@
 // Runs the simulation in a background thread so that a mistake in student
 // code (like an endless loop) cannot freeze the page.
-import { createSimulation, StudentError, initPython, pythonNeedsReload } from './index.js?v=0b9c3c0f';
+import { createSimulation, StudentError, initPython, pythonNeedsReload } from './index.js?v=79d76439';
 
 let sim = null;
 let ex = null;

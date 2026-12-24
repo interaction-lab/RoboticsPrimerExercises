@@ -6,11 +6,11 @@
 //   updateMeans(points, assignment, k) -> array of k {x, y}
 // The playground runs one round of k-means every half second.
 
-import { makeRng, clamp } from './util.js?v=0b9c3c0f';
-import { compile, StudentError } from './python.js?v=0b9c3c0f';
-import { num } from './format.js?v=0b9c3c0f';
-import { makeChecks } from './checks.js?v=0b9c3c0f';
-import { fmt } from './robot-sim.js?v=0b9c3c0f';
+import { makeRng, clamp } from './util.js?v=79d76439';
+import { compile, StudentError } from './python.js?v=79d76439';
+import { num } from './format.js?v=79d76439';
+import { makeChecks } from './checks.js?v=79d76439';
+import { fmt } from './robot-sim.js?v=79d76439';
 
 const toPython = (points) => ({ points: points.map((p) => [p.x, p.y]) });
 

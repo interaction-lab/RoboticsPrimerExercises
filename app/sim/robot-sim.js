@@ -5,11 +5,11 @@
 // Student code (Python) is called 10 times per second:   def step(robot): ...
 // Physics runs 50 times per second.
 
-import { parseMap, isWall, cellOf, cellCenter, circleWallContact, rayWall, rayCircle, distToTape, knownGrid, isWallAt } from './world.js?v=0b9c3c0f';
-import { makeRng, clamp, wrapAngle, wrapRad, DEG, RAD } from './util.js?v=0b9c3c0f';
-import { compile, StudentError } from './python.js?v=0b9c3c0f';
-import { num, list, parseGraph } from './format.js?v=0b9c3c0f';
-import { makeChecks } from './checks.js?v=0b9c3c0f';
+import { parseMap, isWall, cellOf, cellCenter, circleWallContact, rayWall, rayCircle, distToTape, knownGrid, isWallAt } from './world.js?v=79d76439';
+import { makeRng, clamp, wrapAngle, wrapRad, DEG, RAD } from './util.js?v=79d76439';
+import { compile, StudentError } from './python.js?v=79d76439';
+import { num, list, parseGraph } from './format.js?v=79d76439';
+import { makeChecks } from './checks.js?v=79d76439';
 
 export const ROBOT_RADIUS = 0.17;
 export const WHEEL_BASE = 0.26;

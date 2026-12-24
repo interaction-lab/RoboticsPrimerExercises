@@ -13,8 +13,8 @@
 // The run stops early once every "achieve" goal has passed, unless the
 // exercise has a "final" goal (then it runs until the time limit).
 
-import { DEG, wrapRad, wrapAngle } from './util.js?v=0b9c3c0f';
-import { isWallAt } from './world.js?v=0b9c3c0f';
+import { DEG, wrapRad, wrapAngle } from './util.js?v=79d76439';
+import { isWallAt } from './world.js?v=79d76439';
 
 const n = (v, d) => (v === undefined || v === '' || isNaN(Number(v)) ? d : Number(v));
 const teamA = (sim) => sim.robots.filter((r) => r.team === 'A');

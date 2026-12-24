@@ -123,6 +123,12 @@ def show(path, thing):
   console.log(mismatches.length ? '✗ editor suggestions' : '✓ editor suggestions match the robot');
   for (const x of mismatches) console.log('      ' + x);
 
+  // Files that are loaded ahead of time (see app/files.js).
+  const list = readFileSync(join(root, 'app/files.js'), 'utf8');
+  for (const d of ['', 'sim/', 'python/', 'fonts/']) for (const f of readdirSync(join(root, 'app', d))) {
+    if (/\.(js|mjs|wasm|css|ttf)$/.test(f) && f !== 'index-page.js' && !list.includes(`'./${d}${f}`)) { mismatches.push(f); console.log(`✗ add './${d}${f}' to APP_FILES in app/files.js, so that it is loaded ahead of time`); }
+  }
+
   // Script addresses carry a version so that browsers never mix old and new files.
   const stale = stamp(false);
   if (stale.length) { mismatches.push(...stale); console.log('✗ app/ has changed: run "node tests/stamp.mjs" so that browsers load the new version'); }

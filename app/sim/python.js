@@ -3,7 +3,7 @@
 //   - values cross between Python and JavaScript as JSON text or plain numbers,
 //   - errors never cross as exceptions; they are returned as text.
 
-import { loadMicroPython } from '../python/micropython.mjs?v=0b9c3c0f';
+import { loadMicroPython } from '../python/micropython.mjs?v=79d76439';
 
 let mp = null;       // the Python interpreter
 let pyCall = null;   // the Python functions defined at the end of RUNTIME
@@ -23,7 +23,7 @@ export class StudentError extends Error {
 /** Load Python. Must finish before createSimulation() is used. */
 export async function initPython() {
   if (mp) return;
-  const m = await loadMicroPython({ url: new URL('../python/micropython.wasm?v=0b9c3c0f', import.meta.url).href, heapsize: 1024 * 1024, linebuffer: true });
+  const m = await loadMicroPython({ url: new URL('../python/micropython.wasm?v=79d76439', import.meta.url).href, heapsize: 1024 * 1024, linebuffer: true });
   m.registerJsModule('_host', {
     get: (name) => attempt(() => JSON.stringify(host.get(name) ?? null)),
     act: (name, args) => attempt(() => JSON.stringify(host.act(name, JSON.parse(args)) ?? null)),

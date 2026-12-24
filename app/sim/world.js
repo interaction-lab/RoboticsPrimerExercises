@@ -18,7 +18,7 @@
 //   K        a leader robot with a reflective marker (moves along 1-9)
 //   1-9      waypoints that P / K walk through, in order
 
-import { clamp, pointSegDist } from './util.js?v=0b9c3c0f';
+import { clamp, pointSegDist } from './util.js?v=79d76439';
 
 export const COLORS = { r: 'red', g: 'green', b: 'blue', y: 'yellow' };
 const HEADINGS = { '>': 0, '^': 90, '<': 180, v: -90 };

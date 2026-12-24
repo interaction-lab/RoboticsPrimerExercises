@@ -1,11 +1,12 @@
 // Wires up the exercise page: instructions, code editor, simulator, goals.
 
-import { parseExercise, parseCatalog } from './sim/format.js?v=0b9c3c0f';
-import { renderMarkdown } from './markdown.js?v=0b9c3c0f';
-import { Renderer } from './render.js?v=0b9c3c0f';
-import { Plot } from './plot.js?v=0b9c3c0f';
-import { Autocomplete } from './complete.js?v=0b9c3c0f';
-import { store, canSave } from './store.js?v=0b9c3c0f';
+import { parseExercise, parseCatalog } from './sim/format.js?v=79d76439';
+import { renderMarkdown } from './markdown.js?v=79d76439';
+import { Renderer } from './render.js?v=79d76439';
+import { Plot } from './plot.js?v=79d76439';
+import { Autocomplete } from './complete.js?v=79d76439';
+import { store, canSave } from './store.js?v=79d76439';
+import { exerciseFile, exercisePage, keepLoaded } from './files.js?v=79d76439';
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -20,6 +21,8 @@ let lastSnap = null;
 let loadId = 0; // counts loads; messages from an earlier load are ignored
 let readySeed; // seed of the world on screen, waiting at t = 0 for Run
 let logLines = [];
+let simulatorIsReady;
+const simulatorReady = new Promise((resolve) => { simulatorIsReady = resolve; });
 const keys = {};
 const sliderValues = {};
 
@@ -31,9 +34,7 @@ const plotTab = document.querySelector('.tab[data-tab=plot]');
 async function load() {
   let text;
   try {
-    const res = await fetch('exercises/' + exPath, { cache: 'no-cache' });
-    if (!res.ok) throw new Error(res.status + ' ' + res.statusText);
-    text = await res.text();
+    text = await exerciseFile(exPath);
   } catch (e) {
     $('instructions').innerHTML = `<h1>Could not load the exercise</h1><p>${String(e.message)}</p>
       <p>If you opened this file directly from your computer, start a small web server instead — see the README.</p>`;
@@ -106,11 +107,10 @@ async function nameLinks(text) {
   const names = {};
   await Promise.all([...new Set([...text.matchAll(/\[\[([^\]\s]+)\]\]/g)].map((m) => m[1]))].map(async (p) => {
     try {
-      const res = await fetch('exercises/' + p, { cache: 'no-cache' });
-      if (res.ok) names[p] = parseExercise(await res.text()).title;
+      names[p] = parseExercise(await exerciseFile(p)).title;
     } catch { /* show the file name instead */ }
   }));
-  return text.replace(/\[\[([^\]\s]+)\]\]/g, (_, p) => `[${names[p] || p}](exercise.html?ex=${encodeURIComponent(p)})`);
+  return text.replace(/\[\[([^\]\s]+)\]\]/g, (_, p) => `[${names[p] || p}](${exercisePage(p)})`);
 }
 
 function showNotSaved() {
@@ -120,16 +120,18 @@ function showNotSaved() {
 
 async function loadNav() {
   try {
-    const cat = parseCatalog(await (await fetch('exercises/catalog.md', { cache: 'no-cache' })).text());
+    const cat = parseCatalog(await exerciseFile('catalog.md'));
     const all = [];
     for (const ch of cat.chapters) for (const e of ch.exercises) if (!all.includes(e.path)) all.push(e.path);
     const i = all.indexOf(exPath);
     // The chapter name comes from the home page, without "(Chapters 5-6)".
     const chapter = cat.chapters.find((ch) => ch.exercises.some((e) => e.path === exPath));
     $('chapter').textContent = chapter ? chapter.title.replace(/\s*\(chap.*\)$/i, '') + ' ·' : '';
-    const link = (el, p) => { if (p) el.href = 'exercise.html?ex=' + encodeURIComponent(p); else el.style.visibility = 'hidden'; };
+    const link = (el, p) => { if (p) el.href = exercisePage(p); else el.style.visibility = 'hidden'; };
     link($('prev'), i > 0 ? all[i - 1] : null);
     link($('next'), i >= 0 && i < all.length - 1 ? all[i + 1] : null);
+    await simulatorReady; // this exercise comes first
+    keepLoaded([all[i + 1], all[i - 1], CHEAT].filter(Boolean)); // the ones likely to be opened next
   } catch {
     $('prev').style.visibility = $('next').style.visibility = 'hidden';
   }
@@ -138,7 +140,7 @@ async function loadNav() {
 // ------------------------------------------------------------ worker
 function startWorker() {
   if (worker) worker.terminate();
-  worker = new Worker(new URL('./sim/worker.js?v=0b9c3c0f', import.meta.url), { type: 'module' });
+  worker = new Worker(new URL('./sim/worker.js?v=79d76439', import.meta.url), { type: 'module' });
   lastAlive = performance.now();
   worker.onmessage = (ev) => onWorkerMessage(ev.data);
   worker.onerror = (ev) => showError({ message: 'The simulator failed to start: ' + (ev.message || 'unknown error') + '. Please use an up-to-date Chrome, Edge, Firefox or Safari.' });
@@ -166,6 +168,7 @@ function onWorkerMessage(m) {
   if (m.loadId !== loadId && !(m.type === 'error' && m.loadId === 0)) return;
   switch (m.type) {
     case 'static':
+      simulatorIsReady();
       renderer.setStatic(m.info);
       if (!running) readySeed = m.seed; // Run then starts from exactly what is shown
       break;
@@ -301,9 +304,7 @@ async function openCheat() {
   $('cheat-body').focus();
   if (cheatLoaded) return;
   try {
-    const res = await fetch('exercises/' + CHEAT, { cache: 'no-cache' });
-    if (!res.ok) throw new Error(res.status + ' ' + res.statusText);
-    $('cheat-body').innerHTML = renderMarkdown(cheatText(await res.text()));
+    $('cheat-body').innerHTML = renderMarkdown(cheatText(await exerciseFile(CHEAT)));
     cheatLoaded = true;
   } catch (e) {
     $('cheat-body').textContent = 'Could not load the cheat sheet: ' + e.message;
